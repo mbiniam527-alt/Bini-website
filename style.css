@@ -1,17 +1,422 @@
+/* =========================
+   1. GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-    background-color: lightblue;
-    font-family: Arial;
+    font-family: Arial, sans-serif;
+    background-color: #071426;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* =========================
+   2. NAVIGATION MENU
+========================= */
+
+header {
+    background-color: #0d1d33;
+    border-bottom: 1px solid #1e3a5c;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #00c6ff;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #dce8f5;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00c6ff;
+}
+
+/* =========================
+   3. HOMEPAGE HERO SECTION
+========================= */
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #071426, #102d50, #075985);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.subtitle {
+    color: #00c6ff;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #00c6ff;
+}
+
+.hero-content > p:not(.subtitle) {
+    color: #c4d3e5;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   4. BUTTONS
+========================= */
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background-color: #00a8e8;
+    color: #ffffff;
+}
+
+.primary-btn:hover {
+    background-color: #0077b6;
+}
+
+.secondary-btn {
+    border: 1px solid #00c6ff;
+    color: #00c6ff;
+}
+
+.secondary-btn:hover {
+    background-color: #00c6ff;
+    color: #071426;
+}
+
+/* =========================
+   5. TOPIC CARDS
+========================= */
+
+.topics {
+    max-width: 1200px;
+    margin: auto;
+    padding: 70px 20px;
     text-align: center;
 }
 
-h1 {
-    color: darkblue;
+.topics h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
 }
 
-button {
-    background-color: blue;
-    color: white;
-    padding: 12px 25px;
+.section-description {
+    color: #aabbd0;
+    margin-bottom: 40px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background-color: #10243d;
+    border: 1px solid #1e4266;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #00c6ff;
+}
+
+.card h3 {
+    color: #00c6ff;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #c4d3e5;
+    margin-bottom: 20px;
+}
+
+.card a {
+    color: #00c6ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* =========================
+   6. FOOTER
+========================= */
+
+footer {
+    background-color: #0d1d33;
+    text-align: center;
+    padding: 25px;
+    color: #aabbd0;
+    border-top: 1px solid #1e3a5c;
+}
+
+/* =========================
+   7. MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ABOUT AI PAGE */
+
+.page-hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: linear-gradient(135deg, #071426, #075985);
+}
+
+.page-hero h1 {
+    font-size: 42px;
+    margin: 20px 0;
+}
+
+.page-hero p {
+    color: #c4d3e5;
+    max-width: 750px;
+    margin: auto;
+}
+
+.content-section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 20px;
+}
+
+.content-section h2 {
+    color: #00c6ff;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.content-section > p {
+    color: #c4d3e5;
+    margin-bottom: 18px;
+    font-size: 17px;
+}
+/* =========================
+   8. PROFESSIONAL CONTACT FORM
+========================= */
+
+/* Contact Form Container */
+
+#contact-form {
+    max-width: 750px;
+    margin-top: 30px;
+    padding: 35px;
+    background-color: #10243d;
+    border: 1px solid #1e4266;
+    border-radius: 12px;
+}
+
+
+/* Form Groups */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+
+/* Form Labels */
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/* Input Fields and Dropdown */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: #071426;
+    color: #ffffff;
+    border: 1px solid #345574;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    transition: 0.3s;
+}
+
+
+/* Text Area */
+
+.form-group textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+
+/* Input Focus Effect */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #00c6ff;
+    box-shadow: 0 0 8px rgba(0, 198, 255, 0.25);
+}
+
+
+/* Placeholder Text */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #8297ad;
+}
+
+
+/* Form Notice */
+
+.form-notice {
+    color: #aabbd0;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+
+/* Submit Button */
+
+#contact-form .btn {
+    background-color: #00a8e8;
+    color: #ffffff;
     border: none;
+    padding: 15px 32px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
     cursor: pointer;
+    transition: 0.3s;
+}
+
+
+/* Button Hover */
+
+#contact-form .btn:hover {
+    background-color: #0077b6;
+    transform: translateY(-2px);
+}
+
+
+/* Form Response */
+
+#form-response {
+    margin-top: 20px;
+    color: #00c6ff;
+    font-weight: bold;
+}
+
+
+/* Remove Logo Underline */
+
+.logo {
+    text-decoration: none;
+}
+
+
+/* Contact Form Mobile Design */
+
+@media (max-width: 768px) {
+
+    #contact-form {
+        padding: 22px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px;
+    }
+
+    #contact-form .btn {
+        width: 100%;
+    }
+
 }
